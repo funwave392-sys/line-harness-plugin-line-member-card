@@ -1,0 +1,18 @@
+# ローカル専用の秘密の値。このファイルを .dev.vars にコピーして値を入れてください。
+# .dev.vars は Git に含めません。本番は `npx wrangler secret put <名前>` で設定します。
+
+# L HarnessのAPIキー（範囲を絞らないスタッフAPIキー）。未設定でも確認モードの記録はできます。
+LINE_HARNESS_API_KEY=
+
+# QRトークンと会員セッションの署名鍵（32文字以上のランダムな文字列。2つは別の値に）
+QR_SIGNING_SECRET=change-me-qr-secret-at-least-32-characters
+SESSION_SECRET=change-me-session-secret-at-least-32-chars
+
+# L Harnessの送信Webhookで設定するシークレット（HARNESS_WEBHOOK_ENABLED="true" のときに必要）
+HARNESS_WEBHOOK_SECRET=
+
+# ポイントAPIの署名鍵（POINTS_API_ENABLED="true" のときに必要。32文字以上、ほかの鍵とは別の値）
+POINTS_API_SECRET=
+
+# ローカル確認用の開発ログイン。localhost でだけ有効。本番では絶対に設定しないでください。
+DEV_FAKE_LIFF=true

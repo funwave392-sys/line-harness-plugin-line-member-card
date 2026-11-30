@@ -1,0 +1,52 @@
+{
+  // このファイルはひな形です。`wrangler.jsonc` にコピーして自分の値を入れてください（wrangler.jsonc は git に入りません）。
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // L Harness本体とは別のWorker名。本体のWorker名を流用しないでください。
+  "name": "line-harness-plugin-line-member-card",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-07",
+  // global_fetch_strictly_public: L Harness が同じCloudflareアカウントの workers.dev にあっても
+  // 公開インターネット経由で呼べるようにする（ないと本文なしの 404 / エラー1042 になる）
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  // 画面（LIFF・スタッフ・管理）は npm run build:web で dist-web に出力して配信します。
+  "assets": {
+    "directory": "./dist-web",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  // プラグイン専用のD1。L Harness本体のD1とは別に作成します（README参照）。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "line-member-card",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 最初は定期処理なし（[]）で始める。なくても、加算・利用のたびにその場で L Harness へ反映する。
+  // 動作を確かめたら ["*/5 * * * *"] にする。5分ごとに送信待ちを送り直し、日本時間3:00を過ぎた最初の回で
+  // 1日1回ランクの見直し（降格を含む）・未連携会員の再照合も行う。無料プランの cron はアカウントで5つまで。
+  // 止めるときは [] に戻して再デプロイ。DRY_RUN="true" の間はL Harnessへ書き込みません。
+  "triggers": { "crons": [] },
+  "vars": {
+    // L Harness本体APIのオリジン（管理画面の /console は付けない）
+    "LINE_HARNESS_API_URL": "https://your-line-harness.example.workers.dev",
+    // L HarnessのLINEアカウントID（友だちの突き合わせに使用）
+    "LINE_ACCOUNT_ID": "",
+    // 確認モード。"false" にするまでL Harnessへは書き込みません。
+    "DRY_RUN": "true",
+    // LIFFアプリのID（公開値）と、LIFFを作成したLINEログインチャネルのチャネルID
+    "LIFF_ID": "",
+    "LINE_LOGIN_CHANNEL_ID": "",
+    // QRの有効期限（秒）
+    "QR_TTL_SECONDS": "300",
+    // L Harnessの送信Webhook（friend_add）を受け取るか
+    "HARNESS_WEBHOOK_ENABLED": "false",
+    // ほかのプラグインからポイントを付けるAPI（/api/integrations）。"true" のときだけ
+    "POINTS_API_ENABLED": "false"
+  }
+  // secret（wrangler secret put / ローカルは .dev.vars）:
+  //   LINE_HARNESS_API_KEY, QR_SIGNING_SECRET, SESSION_SECRET, HARNESS_WEBHOOK_SECRET, POINTS_API_SECRET
+}

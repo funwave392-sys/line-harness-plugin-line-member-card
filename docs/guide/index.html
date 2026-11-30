@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="LINE会員カードの使い方を、お客さま・スタッフ・オーナー向けにイラスト付きでまとめたガイドです。">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>LINE会員カード ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: 店頭で配る「ポイントカードの冊子」— 1カラムの読み物に、スマホ画面のイラストを横に添える */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1f2530;
+  --muted: #5d6676;
+  --line: #dde1e8;
+  --accent: #06a85a;      /* LINEの緑より少し深い、操作の色 */
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f5ec;
+  --note: #fff6e0;
+  --note-ink: #6b4a00;
+  --phone: #1c2129;
+  --screen: #ffffff;
+  --screen-ink: #1f2530;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --none-a: #5b6473; --none-b: #2f3540;
+  --bronze-a: #c98a5a; --bronze-b: #6e3b1a;
+  --silver-a: #eef0f3; --silver-b: #8a9099;
+  --gold-a: #f3d27a; --gold-b: #a67c1a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1b2129; --ink: #e8ebf0; --muted: #a2abb9; --line: #2e3642;
+    --accent: #2fc77c; --accent-ink: #08130d; --accent-soft: #163526;
+    --note: #3a2f12; --note-ink: #f5dc9a; --phone: #05070a; --screen: #f4f6f8; --screen-ink: #1f2530;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1b2129; --ink: #e8ebf0; --muted: #a2abb9; --line: #2e3642;
+  --accent: #2fc77c; --accent-ink: #08130d; --accent-soft: #163526;
+  --note: #3a2f12; --note-ink: #f5dc9a; --phone: #05070a; --screen: #f4f6f8; --screen-ink: #1f2530;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.4; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 6vw, 42px); }
+h2 { font-size: clamp(22px, 4.4vw, 28px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ヒーロー */
+.hero {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
+  padding-block: 48px 32px;
+}
+.hero > div { min-width: 0; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--accent); font-weight: 700; }
+.lead { font-size: 17px; color: var(--muted); margin-top: 14px; }
+.who { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.who span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 14px; }
+
+/* 目次 */
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.toc-scroll { overflow-x: auto; }
+.toc ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; width: max-content; }
+.toc a { display: block; padding: 6px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.toc a:hover { background: var(--accent-soft); }
+
+section { padding-block: 56px 8px; scroll-margin-top: 60px; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.sec-head p { color: var(--muted); }
+
+/* スマホのイラスト */
+.phone {
+  width: 220px; max-width: 100%; aspect-ratio: 9 / 18.5; margin: 0 auto;
+  background: var(--phone); border-radius: 34px; padding: 10px;
+  box-shadow: 0 20px 40px -18px rgba(0,0,0,.35);
+}
+.screen { background: var(--screen); color: var(--screen-ink); border-radius: 26px; height: 100%; overflow: hidden; display: flex; flex-direction: column; font-size: 11px; line-height: 1.5; }
+.notch { width: 70px; height: 16px; background: var(--phone); border-radius: 0 0 12px 12px; margin: 0 auto; flex: none; }
+.scr-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+.mcard { border-radius: 12px; padding: 10px 12px; color: #fff; aspect-ratio: 1.6 / 1; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.mcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 45%, transparent 60%); }
+.mcard .top { display: flex; justify-content: space-between; align-items: center; font-size: 9px; letter-spacing: .08em; }
+.mcard .logo { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.9); color: #333; display: grid; place-items: center; font-weight: 700; font-size: 10px; }
+.mcard .rank { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: .06em; }
+.mcard .pts { font-size: 10px; }
+.mcard .pts b { font-size: 16px; }
+.c-none { background: linear-gradient(135deg, var(--none-a), var(--none-b)); }
+.c-bronze { background: linear-gradient(135deg, var(--bronze-a), var(--bronze-b)); }
+.c-silver { background: linear-gradient(135deg, var(--silver-a), var(--silver-b)); color: #1f2530; }
+.c-gold { background: linear-gradient(135deg, var(--gold-a), var(--gold-b)); color: #2a1e00; }
+.qrbox { background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; padding: 8px; display: grid; justify-items: center; gap: 4px; }
+.qrbox svg { width: 92px; height: 92px; }
+.qrbox small { color: #6b7380; font-size: 9px; }
+.mini-row { display: flex; justify-content: space-between; border-bottom: 1px solid #eceff3; padding-block: 3px; }
+.mini-row span:last-child { font-weight: 700; }
+.plus { color: #06a85a; } .minus { color: #c0392b; }
+.btn-mini { background: #06a85a; color: #fff; border-radius: 8px; text-align: center; padding: 6px; font-weight: 700; }
+.progress { height: 6px; background: #e8ebef; border-radius: 99px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 62%; background: #06a85a; }
+
+/* 3つの画面 */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.trio figure { margin: 0; display: grid; gap: 14px; align-content: start; }
+.trio figcaption { text-align: center; }
+.trio figcaption b { display: block; font-family: var(--font-display); font-size: 18px; }
+.trio figcaption span { color: var(--muted); font-size: 14px; }
+.tag-who { display: inline-block; font-size: 12px; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); margin-bottom: 4px; }
+
+/* お会計の流れ（順番に意味があるので番号を付ける） */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.step .num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-family: var(--font-display); }
+.step svg { width: 100%; height: auto; max-height: 110px; }
+.step p { font-size: 14px; }
+.step h3 { font-size: 16px; }
+
+/* ルール */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.rule svg { width: 44px; height: 44px; }
+.rule h3 { font-size: 16px; }
+.rule p { font-size: 14px; color: var(--muted); }
+
+/* ランク */
+.ranks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.rank-item { display: grid; gap: 10px; align-content: start; }
+.rank-item .mcard { aspect-ratio: 1.6 / 1; }
+.rank-item dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+.rank-item dt { color: var(--muted); }
+.rank-item dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; }
+.calc .eq { font-family: var(--font-display); font-size: clamp(16px, 3.6vw, 20px); font-variant-numeric: tabular-nums; }
+.calc .eq b { color: var(--accent); }
+
+.note { background: var(--note); color: var(--note-ink); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+
+/* 管理画面のメニュー */
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.tile svg { width: 32px; height: 32px; color: var(--accent); }
+.tile h3 { font-size: 16px; }
+.tile p { font-size: 14px; color: var(--muted); }
+.owner-only { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; color: var(--muted); justify-self: start; }
+
+/* デザインの図 */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.split > div { min-width: 0; }
+.anno { position: relative; max-width: 360px; margin: 0 auto; width: 100%; }
+.anno .mcard { aspect-ratio: 1.6 / 1; border-radius: 18px; padding: 18px 20px; }
+.anno .mcard .top { font-size: 12px; }
+.anno .mcard .logo { width: 36px; height: 36px; font-size: 14px; }
+.anno .mcard .rank { font-size: 24px; }
+.anno .mcard .pts { font-size: 13px; }
+.anno .mcard .pts b { font-size: 24px; }
+.pin { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; z-index: 2; box-shadow: 0 0 0 3px var(--bg); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.legend li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.legend .pin { position: static; box-shadow: none; }
+.legend b { display: block; }
+.legend span { color: var(--muted); font-size: 14px; }
+
+/* リッチメニューの図 */
+.richmenu { border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: 2500 / 1686; max-width: 100%; color: #fff; font-family: var(--font-display); }
+.richmenu > div { display: grid; place-items: center; text-align: center; border: 1px solid rgba(255,255,255,.25); padding: 6px; }
+.richmenu .rm-top { grid-column: 1 / 3; }
+.richmenu b { font-size: clamp(18px, 4vw, 26px); display: block; }
+.richmenu small { font-size: 12px; opacity: .85; }
+.rm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.rm-tabs button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.rm-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.rm-under { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; font-size: 13px; }
+.rm-under div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.rm-under b { display: block; font-size: 13px; }
+.rm-under span { color: var(--muted); }
+
+ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+ol.steps li::marker { font-weight: 700; color: var(--accent); }
+
+/* 案内文 */
+.invite { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.invite blockquote { margin: 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; white-space: pre-line; }
+.copy { justify-self: start; font: inherit; font-weight: 700; font-size: 14px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 8px 18px; cursor: pointer; }
+
+/* 困ったとき */
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.faq summary { cursor: pointer; padding-block: 14px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; color: var(--accent); flex: none; }
+.faq details[open] summary::after { content: "－"; }
+.faq details p { padding-bottom: 14px; color: var(--muted); font-size: 15px; }
+
+.privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.privacy div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; font-size: 14px; }
+.privacy b { display: block; font-size: 15px; margin-bottom: 4px; }
+
+footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-block: 28px 16px; }
+  .trio { grid-template-columns: 1fr; gap: 32px; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: 1fr; }
+  .rm-under { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .flow { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mcard::after { animation: sheen 6s ease-in-out infinite; }
+  @keyframes sheen { 0%, 70% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">LINE 会員カード ガイド</div>
+    <h1>LINEがそのまま、<br>お店のポイントカードに。</h1>
+    <p class="lead">紙のカードはもう要りません。お客さまはLINEでQRを見せるだけ。スタッフはスマホで読み取るだけ。ポイントもランクも、自動で記録されます。</p>
+    <div class="who"><span>お客さま</span><span>スタッフ</span><span>オーナー</span></div>
+  </div>
+  <div>
+    <div class="phone" aria-label="会員カードの画面のイメージ">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="scr-body">
+          <div class="mcard c-bronze">
+            <div class="top"><span class="logo">店</span><span>サンプル美容室</span></div>
+            <div class="rank">BRONZE</div>
+            <div class="pts">ポイント <b>1,280</b> pt</div>
+          </div>
+          <div class="qrbox"><svg class="qr" viewBox="0 0 25 25" aria-hidden="true"></svg><small>お会計のときにスタッフへ</small></div>
+          <div>シルバーまで あと2回</div>
+          <div class="progress"><i></i></div>
+          <div class="mini-row"><span>11/18 来店</span><span class="plus">+60pt</span></div>
+          <div class="mini-row"><span>11/02 利用</span><span class="minus">-500pt</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <div class="toc-scroll">
+    <ul>
+      <li><a href="#screens">3つの画面</a></li>
+      <li><a href="#flow">お会計の流れ</a></li>
+      <li><a href="#rules">決まりごと</a></li>
+      <li><a href="#ranks">ランク</a></li>
+      <li><a href="#admin">管理画面</a></li>
+      <li><a href="#design">デザイン</a></li>
+      <li><a href="#richmenu">メニュー</a></li>
+      <li><a href="#staff">スタッフ</a></li>
+      <li><a href="#invite">お客さまへの案内</a></li>
+      <li><a href="#trouble">困ったとき</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="screens">
+  <div class="sec-head">
+    <h2>3つの画面があります</h2>
+    <p>使う人ごとに、画面が分かれています。スタッフとオーナーは、同じログインIDとパスワードで入ります。</p>
+  </div>
+  <div class="trio">
+    <figure>
+      <div class="phone">
+        <div class="screen"><div class="notch"></div>
+          <div class="scr-body">
+            <div class="mcard c-gold">
+              <div class="top"><span class="logo">店</span><span>GOLD</span></div>
+              <div class="rank">GOLD MEMBER</div>
+              <div class="pts"><b>4,520</b> pt</div>
+            </div>
+            <div class="qrbox"><svg class="qr" viewBox="0 0 25 25" aria-hidden="true"></svg><small>5分ごとに新しくなります</small></div>
+            <div class="btn-mini">特典を見る</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="tag-who">お客さま</span><b>会員カード</b><span>LINEのメニューから開きます。QR・ポイント・ランク・履歴・特典が見られます。</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone">
+        <div class="screen"><div class="notch"></div>
+          <div class="scr-body">
+            <div style="font-weight:700">スタッフ画面</div>
+            <svg viewBox="0 0 160 110" aria-hidden="true" style="width:100%;border-radius:10px;background:#20262f">
+              <rect x="40" y="15" width="80" height="80" fill="none" stroke="#2fc77c" stroke-width="3" stroke-dasharray="18 44" stroke-dashoffset="9"/>
+              <rect x="55" y="30" width="50" height="50" fill="#fff"/>
+              <rect x="58" y="33" width="12" height="12" fill="#222"/><rect x="90" y="33" width="12" height="12" fill="#222"/><rect x="58" y="65" width="12" height="12" fill="#222"/>
+              <rect x="75" y="50" width="8" height="8" fill="#222"/><rect x="88" y="62" width="10" height="6" fill="#222"/>
+              <line x1="40" y1="55" x2="120" y2="55" stroke="#2fc77c" stroke-width="2"/>
+            </svg>
+            <div class="mini-row"><span>会計金額</span><span>6,000円</span></div>
+            <div class="mini-row"><span>利用ポイント</span><span>0pt</span></div>
+            <div class="btn-mini">加算する</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="tag-who">スタッフ・オーナー</span><b>スタッフ画面</b><span>スマホのカメラでQRを読み取り、ポイントを付けたり使ったりします。</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone">
+        <div class="screen"><div class="notch"></div>
+          <div class="scr-body">
+            <div style="font-weight:700">管理画面</div>
+            <div class="mini-row"><span>会員数</span><span>248人</span></div>
+            <div class="mini-row"><span>今月の来店</span><span>173回</span></div>
+            <div class="mini-row"><span>今月の付与</span><span>9,840pt</span></div>
+            <svg viewBox="0 0 160 70" aria-hidden="true" style="width:100%">
+              <rect x="6" y="40" width="30" height="26" rx="3" fill="#5b6473"/>
+              <rect x="44" y="22" width="30" height="44" rx="3" fill="#b07040"/>
+              <rect x="82" y="34" width="30" height="32" rx="3" fill="#a3a9b2"/>
+              <rect x="120" y="50" width="30" height="16" rx="3" fill="#d4a93a"/>
+            </svg>
+            <div style="color:#6b7380">ランク別の会員数</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="tag-who">オーナーだけ</span><b>管理画面</b><span>会員の一覧、ランクやポイントの決まり、デザイン、スタッフを管理します。</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="sec-head">
+    <h2>お会計の流れ</h2>
+    <p>オーナーが毎日しなければいけない作業はありません。お会計のたびに、この4つが起きるだけです。</p>
+  </div>
+  <div class="flow">
+    <div class="step">
+      <div class="num">1</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="50" y="4" width="60" height="92" rx="10" fill="var(--phone)"/>
+        <rect x="54" y="8" width="52" height="84" rx="7" fill="var(--screen)"/>
+        <rect x="58" y="14" width="44" height="6" rx="3" fill="#dde1e8"/><rect x="58" y="24" width="30" height="6" rx="3" fill="#06a85a" opacity=".5"/>
+        <rect x="54" y="62" width="52" height="30" fill="#5b6473"/>
+        <line x1="54" y1="77" x2="106" y2="77" stroke="#fff" stroke-opacity=".4"/><line x1="80" y1="77" x2="80" y2="92" stroke="#fff" stroke-opacity=".4"/>
+        <circle cx="80" cy="70" r="6" fill="none" stroke="#2fc77c" stroke-width="2.5"/>
+      </svg>
+      <h3>メニューを押す</h3>
+      <p>お客さまが、LINEのトーク画面の下にある「会員カード」を押します。初めての人は、ここで自動的に会員になります。</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="50" y="4" width="60" height="92" rx="10" fill="var(--phone)"/>
+        <rect x="54" y="8" width="52" height="84" rx="7" fill="var(--screen)"/>
+        <rect x="62" y="22" width="36" height="36" fill="#fff" stroke="#dde1e8"/>
+        <rect x="65" y="25" width="9" height="9" fill="#222"/><rect x="86" y="25" width="9" height="9" fill="#222"/><rect x="65" y="46" width="9" height="9" fill="#222"/>
+        <rect x="78" y="38" width="5" height="5" fill="#222"/><rect x="86" y="46" width="7" height="4" fill="#222"/>
+        <text x="80" y="76" text-anchor="middle" font-size="9" fill="#6b7380">残り 4:58</text>
+      </svg>
+      <h3>QRを見せる</h3>
+      <p>カードにQRが出ます。QRは5分で切れて、一度読み取ると使えなくなります。</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="18" y="10" width="54" height="84" rx="9" fill="var(--phone)"/>
+        <rect x="22" y="14" width="46" height="76" rx="6" fill="var(--screen)"/>
+        <rect x="31" y="34" width="28" height="28" fill="#fff" stroke="#dde1e8"/>
+        <rect x="33" y="36" width="7" height="7" fill="#222"/><rect x="50" y="36" width="7" height="7" fill="#222"/><rect x="33" y="53" width="7" height="7" fill="#222"/>
+        <rect x="92" y="18" width="54" height="76" rx="9" fill="var(--phone)"/>
+        <rect x="96" y="22" width="46" height="68" rx="6" fill="#20262f"/>
+        <rect x="104" y="36" width="30" height="30" fill="none" stroke="#2fc77c" stroke-width="2"/>
+        <path d="M74 50 h14" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/>
+        <path d="M86 45 l5 5 -5 5" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      </svg>
+      <h3>スタッフが読み取る</h3>
+      <p>スタッフがスタッフ画面でQRを読み取り、会計金額を入れます。ポイントを使うときは、使う分も入れます。</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="50" y="4" width="60" height="92" rx="10" fill="var(--phone)"/>
+        <rect x="54" y="8" width="52" height="84" rx="7" fill="var(--screen)"/>
+        <rect x="58" y="14" width="44" height="28" rx="5" fill="#b07040"/>
+        <text x="80" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1,340pt</text>
+        <text x="80" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#06a85a">+60pt</text>
+        <rect x="60" y="66" width="40" height="5" rx="2.5" fill="#dde1e8"/><rect x="60" y="76" width="30" height="5" rx="2.5" fill="#dde1e8"/>
+        <circle cx="124" cy="22" r="12" fill="var(--accent)"/>
+        <path d="M118 22 l4 4 8 -8" fill="none" stroke="var(--accent-ink)" stroke-width="2.5"/>
+      </svg>
+      <h3>ポイントが付く</h3>
+      <p>お客さまのカードに、新しい残高と履歴が出ます。数分以内に、L Harness（LINE配信の仕組み）にも記録が届きます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head">
+    <h2>決まりごと</h2>
+    <p>お客さまに聞かれたときのために、ここだけ覚えておくと安心です。</p>
+  </div>
+  <div class="rules">
+    <div class="rule">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent-soft)"/><text x="22" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">pt</text></svg>
+      <div><h3>100円で1ポイント</h3><p>会計金額で決まります（金額はお店で変えられます）。1ポイントに満たない分は切り捨てです。</p></div>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent-soft)"/><circle cx="22" cy="22" r="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M22 16 v6 l4 3" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg>
+      <div><h3>QRは5分・1回だけ</h3><p>5分たつか、一度読み取ると使えません。スクリーンショットのQRも使えません。</p></div>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent-soft)"/><path d="M12 24 h20" stroke="var(--accent)" stroke-width="3"/><path d="M22 14 v-0" stroke="var(--accent)"/><text x="22" y="20" text-anchor="middle" font-size="9" fill="var(--accent)">0</text></svg>
+      <div><h3>残高はマイナスにならない</h3><p>持っているポイントより多くは使えません。ポイントの有効期限はありません。</p></div>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent-soft)"/><rect x="12" y="13" width="20" height="18" rx="3" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M12 19 h20" stroke="var(--accent)" stroke-width="2"/><text x="22" y="29" text-anchor="middle" font-size="8" font-weight="700" fill="var(--accent)">1</text></svg>
+      <div><h3>来店は1日1回まで</h3><p>同じ日に何回お会計しても、来店回数は1回と数えます。</p></div>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent-soft)"/><path d="M22 30 v-15 M15 21 l7 -7 7 7" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
+      <div><h3>ランクはその場で上がる</h3><p>条件を満たしたお会計で、すぐ上がります。その回の倍率は、上がる前のランクで計算します。</p></div>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent-soft)"/><path d="M22 14 v15 M15 23 l7 7 7 -7" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
+      <div><h3>下がるのは夜中の3時</h3><p>毎日午前3時に見直して、条件を満たさなくなっていたら下がります。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ranks">
+  <div class="sec-head">
+    <h2>ランクと特典</h2>
+    <p>ランクは、<strong>直近1年</strong>の来店回数とお買い上げ金額で、自動で決まります。下は最初の設定です。条件と倍率は、管理画面で自由に変えられます。</p>
+  </div>
+  <div class="ranks">
+    <div class="rank-item">
+      <div class="mcard c-none"><div class="top"><span class="logo">店</span><span></span></div><div class="rank">MEMBER</div><div class="pts">ランクなし</div></div>
+      <dl><dt>条件</dt><dd>会員になったら</dd><dt>倍率</dt><dd>1倍</dd></dl>
+    </div>
+    <div class="rank-item">
+      <div class="mcard c-bronze"><div class="top"><span class="logo">店</span><span></span></div><div class="rank">BRONZE</div><div class="pts">ブロンズ</div></div>
+      <dl><dt>来店</dt><dd>3回以上</dd><dt>金額</dt><dd>10,000円以上</dd><dt>倍率</dt><dd>1倍</dd></dl>
+    </div>
+    <div class="rank-item">
+      <div class="mcard c-silver"><div class="top"><span class="logo">店</span><span></span></div><div class="rank">SILVER</div><div class="pts">シルバー</div></div>
+      <dl><dt>来店</dt><dd>5回以上</dd><dt>金額</dt><dd>30,000円以上</dd><dt>倍率</dt><dd>1.2倍</dd></dl>
+    </div>
+    <div class="rank-item">
+      <div class="mcard c-gold"><div class="top"><span class="logo">店</span><span></span></div><div class="rank">GOLD</div><div class="pts">ゴールド</div></div>
+      <dl><dt>来店</dt><dd>15回以上</dd><dt>金額</dt><dd>100,000円以上</dd><dt>倍率</dt><dd>1.5倍</dd></dl>
+    </div>
+  </div>
+  <div class="calc">
+    <h3>計算の例（シルバーの人が 6,000円 お会計）</h3>
+    <div class="eq">6,000円 ÷ 100円 × 1.2倍 ＝ <b>72ポイント</b></div>
+    <p style="color:var(--muted);font-size:14px">来店回数と金額は「どちらかを満たせばOK」にも「両方必要」にもできます。ランクが変わると、L Harness のタグや、LINEのメニューも自動で切り替わります。</p>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="sec-head">
+    <h2>管理画面でできること</h2>
+    <p>オーナーだけが入れる画面です。スマホでもパソコンでも開けます。ログインは端末ごとで、12時間たつと自動でログアウトします。</p>
+  </div>
+  <div class="admin-grid">
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="5" height="10" rx="1" fill="currentColor"/><rect x="13" y="10" width="5" height="18" rx="1" fill="currentColor"/><rect x="22" y="4" width="5" height="24" rx="1" fill="currentColor"/></svg><h3>ダッシュボード</h3><p>会員数、今月の来店・ポイント・売上、ランク別の人数がひと目でわかります。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="5" fill="currentColor"/><path d="M3 27 c1-6 5-9 9-9 s8 3 9 9z" fill="currentColor"/><circle cx="23" cy="12" r="4" fill="currentColor" opacity=".5"/></svg><h3>会員</h3><span class="owner-only">個人情報あり</span><p>検索・絞り込み・CSV出力。ポイントの付け忘れやまちがいは、理由を書いて手で直せます。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="currentColor"/></svg><h3>ランク設定</h3><p>ランクの条件と倍率、ランクごとのタグやLINEメニューを決めます。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="3"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">P</text></svg><h3>ポイント設定</h3><p>何円で1ポイントか、1回に使える上限、ランクアップのお知らせ（最初はオフ）。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4" fill="currentColor"/><circle cx="9" cy="13" r="3" fill="var(--surface)"/></svg><h3>デザイン</h3><p>お店の名前・ロゴ・色、ランクごとのカードの見た目と特典の説明。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14 l12 -9 12 9 v14 h-24z" fill="currentColor"/><rect x="13" y="19" width="6" height="9" fill="var(--surface)"/></svg><h3>店舗・スタッフ</h3><p>店舗の追加、スタッフのアカウント作成・停止・パスワード再設定。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 11 h10 M11 16 h10 M11 21 h6" stroke="currentColor" stroke-width="2.5"/></svg><h3>操作ログ</h3><p>誰が・いつ・何をしたかの記録。消すことはできません。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16 a11 11 0 0 1 19 -7 M27 16 a11 11 0 0 1 -19 7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 3 v6 h-6 M8 29 v-6 h6" fill="none" stroke="currentColor" stroke-width="3"/></svg><h3>L Harness連携</h3><p>LINE配信の仕組みへの送信状況。失敗が出ていたら、ここで送り直します。</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">ときどきダッシュボードを開いて、「L Harness連携」の失敗が 0 件かだけ見ておいてください。それ以外に毎日の作業はありません。</p>
+</section>
+
+<section id="design">
+  <div class="sec-head">
+    <h2>カードをお店らしくする</h2>
+    <p>管理画面の「デザイン」で変えられます。何も設定しなくても、最初のデザインで使えます。</p>
+  </div>
+  <div class="split">
+    <div class="anno">
+      <div class="mcard c-gold">
+        <div class="top"><span class="logo">店</span><span>サンプル美容室</span></div>
+        <div class="rank">GOLD MEMBER</div>
+        <div class="pts"><b>4,520</b> pt</div>
+      </div>
+      <span class="pin" style="left:-8px;top:-8px">1</span>
+      <span class="pin" style="right:-8px;top:-8px">2</span>
+      <span class="pin" style="left:-10px;top:44%">3</span>
+      <span class="pin" style="right:-8px;bottom:-8px">4</span>
+    </div>
+    <ul class="legend">
+      <li><span class="pin">1</span><div><b>ロゴ</b><span>カードの左上に出ます。背景が透明なPNGがきれいです。</span></div></li>
+      <li><span class="pin">2</span><div><b>お店の名前</b><span>カードの右上に出ます。空欄なら出しません。</span></div></li>
+      <li><span class="pin">3</span><div><b>カードの表示名</b><span>ランクごとに決められます。例：「GOLD MEMBER」。</span></div></li>
+      <li><span class="pin">4</span><div><b>色・背景画像</b><span>ランクごとのグラデーションの色や、金属風などの画像（横長）。</span></div></li>
+    </ul>
+  </div>
+  <p class="note" style="margin-top:20px">ほかに「メインの色」（ボタンの色）、「背景の色」、ランクごとの「特典の説明」も変えられます。画像はPNG・JPEG・WebPで、大きい画像は自動で小さくします。デザインは会員カード全体で1つです（店舗ごとには分けられません）。</p>
+</section>
+
+<section id="richmenu">
+  <div class="sec-head">
+    <h2>ランクごとにLINEのメニューを変える</h2>
+    <p>トーク画面の下に出るメニュー（リッチメニュー）を、ランクに合わせて自動で切り替えられます。ランクが上がると、メニューの色も変わります。</p>
+  </div>
+  <div class="rm-tabs" role="group" aria-label="ランクを選ぶ">
+    <button type="button" data-rank="none" aria-pressed="false">ランクなし</button>
+    <button type="button" data-rank="bronze" aria-pressed="true">ブロンズ</button>
+    <button type="button" data-rank="silver" aria-pressed="false">シルバー</button>
+    <button type="button" data-rank="gold" aria-pressed="false">ゴールド</button>
+  </div>
+  <div class="split">
+    <div>
+      <div class="richmenu c-bronze" id="rm">
+        <div class="rm-top"><div><small id="rm-label">BRONZE MEMBER</small><b>会員カード</b><small>タップでQR・ポイント・ランクを表示</small></div></div>
+        <div><div><b>予約</b><small>ご予約はこちら</small></div></div>
+        <div><div><b>特典</b><small id="rm-benefit">ブロンズ会員の特典</small></div></div>
+      </div>
+      <div class="rm-under">
+        <div><b>上の大きいボタン</b><span>会員カードを開く</span></div>
+        <div><b>左下</b><span>予約フォームを開く</span></div>
+        <div><b>右下</b><span>会員カードの特典の欄を開く</span></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">設定のしかた</h3>
+      <ol class="steps">
+        <li>L Harness の「リッチメニュー」で、ランクごとにメニューを作って「LINE に登録」します（画像は 2500×1686、1MBまで）。</li>
+        <li>一覧に出る <code>richmenu-</code> で始まるIDを控えます。</li>
+        <li>会員カードの管理画面「ランク設定」の「リッチメニューID」に貼って保存します。</li>
+        <li>まだ会員でない友だちには、L Harness で「全員のデフォルト」にしたメニューが出ます。</li>
+      </ol>
+      <p class="note" style="margin-top:14px">L Harness の「このアカウントの全員に適用」は使わないでください。ランクごとのメニューが上書きされてしまいます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <div class="sec-head">
+    <h2>スタッフ画面の使い方</h2>
+    <p>スタッフには、ログインIDと最初のパスワードを渡します。初めてログインしたら、自分でパスワードを変えてもらってください。</p>
+  </div>
+  <div class="split">
+    <ol class="steps">
+      <li>スマホでスタッフ画面を開いてログインし、「店舗」を選びます。</li>
+      <li>「お客さまのQRを読み取る」を押し、カメラの許可を出してQRを映します。</li>
+      <li>名前・ランク・残高が出るので、ご本人か確かめます。</li>
+      <li>会計金額を入れます。ポイントを使うときは「利用ポイント」も入れて実行します。</li>
+      <li>何ポイント付いたか、新しい残高が出たら完了です。</li>
+    </ol>
+    <div class="privacy">
+      <div><b>2回押しても大丈夫</b>通信が切れてボタンを2回押しても、ポイントが二重に付くことはありません。</div>
+      <div><b>取り消しはオーナーが</b>まちがえたときは、オーナーが管理画面の「ポイントの手動調整」で直します。</div>
+      <div><b>カメラが映らないとき</b>iPhoneはSafari、AndroidはChromeで開き、カメラの許可を確かめてください。</div>
+    </div>
+  </div>
+</section>
+
+<section id="invite">
+  <div class="sec-head">
+    <h2>お客さまへの案内文</h2>
+    <p>店頭のPOPや、L Harness からのお知らせにそのまま使えます。</p>
+  </div>
+  <div class="invite">
+    <blockquote id="invite-text">LINEの会員カードができました。
+トーク画面の下のメニュー「会員カード」を押すと、カードが開きます。
+お会計のときに、カードのQRコードをスタッフにお見せください。
+100円ごとに1ポイントたまり、来店回数やお買い上げ金額に応じて、ブロンズ・シルバー・ゴールドとランクが上がります。ランクが上がると、ポイントの倍率もアップします。</blockquote>
+    <button class="copy" id="copy" type="button">案内文をコピー</button>
+    <p style="color:var(--muted);font-size:14px">初めて開くときに、LINEのアクセス許可の画面が出ます。使うのはLINEの表示名と、お客さまを見分けるIDだけです。</p>
+  </div>
+</section>
+
+<section id="trouble">
+  <div class="sec-head">
+    <h2>困ったとき</h2>
+  </div>
+  <div class="faq">
+    <details><summary>お客さまの会員カードが開かない</summary><p>LINEアプリが最新か確かめてください。LINE以外のブラウザで開くと、LINEへのログインを求められます。</p></details>
+    <details><summary>QRを読むと「期限切れ」と出る</summary><p>QRは5分で切れます。会員カードの「QRを更新」を押してもらってください。</p></details>
+    <details><summary>QRを読むと「使用済み」と出る</summary><p>そのQRはもう使われています。新しいQRを出してもらってください。</p></details>
+    <details><summary>ポイントを使おうとするとエラーになる</summary><p>残高が足りないか、1回に使える上限を超えています。</p></details>
+    <details><summary>まちがえてポイントを付けた</summary><p>管理画面の会員の詳細で「ポイントの手動調整」に、マイナスの数（例：-50）と理由を入れて直します。</p></details>
+    <details><summary>ランクが上がらない</summary><p>「ランク設定」の条件と、会員の詳細にある「判定時の実績」を比べてください。来店は1日1回までしか数えません。</p></details>
+    <details><summary>スタッフがログインできない</summary><p>「店舗・スタッフ」で停止になっていないか確かめてください。パスワードを忘れたときは「パスワード再設定」で直せます。15分の間に5回まちがえると、15分間ログインできなくなります。</p></details>
+    <details><summary>L Harness にタグが付かない・メニューが変わらない</summary><p>「ランク設定」にタグIDやリッチメニューIDが入っているか、会員の詳細の連携状態が「連携済み」か、「L Harness連携」に失敗が出ていないかを確かめてください。</p></details>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="sec-head">
+    <h2>個人情報について</h2>
+  </div>
+  <div class="privacy">
+    <div><b>保存するのは最小限</b>LINEの表示名、お客さまを見分けるID、ポイントと来店の記録だけ。電話番号やメールは保存しません。</div>
+    <div><b>会員一覧はオーナーだけ</b>会員一覧とCSVは、オーナーだけが見られます。CSVを渡す相手と保存場所に気をつけてください。</div>
+    <div><b>辞めたスタッフはすぐ停止</b>「停止」にすると、ログイン中の端末もすぐに切断されます。</div>
+  </div>
+</section>
+
+<footer>LINE会員カード（L Harness プラグイン）0.2.0 のガイドです。くわしい設定は、オーナー向け説明書（owner-guide.md）を見てください。</footer>
+</div>
+
+<script>
+// QR のイラスト（毎回同じ模様になるよう、決まった数列で作る。実際のQRではありません）
+(function () {
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var cells = '';
+  function finder(x, y) {
+    return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#1f2530"/>' +
+      '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/>' +
+      '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#1f2530"/>';
+  }
+  for (var y = 0; y < 25; y++) for (var x = 0; x < 25; x++) {
+    var inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+    if (!inFinder && rnd() > 0.52) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#1f2530"/>';
+  }
+  var svg = '<rect width="25" height="25" fill="#fff"/>' + cells + finder(0, 0) + finder(18, 0) + finder(0, 18);
+  document.querySelectorAll('svg.qr').forEach(function (el) { el.innerHTML = svg; });
+})();
+
+// リッチメニューの切り替え
+(function () {
+  var rm = document.getElementById('rm');
+  var label = document.getElementById('rm-label');
+  var benefit = document.getElementById('rm-benefit');
+  var data = {
+    none: ['c-none', 'MEMBER', '会員特典・ランクのご案内'],
+    bronze: ['c-bronze', 'BRONZE MEMBER', 'ブロンズ会員の特典'],
+    silver: ['c-silver', 'SILVER MEMBER', 'シルバー会員の特典'],
+    gold: ['c-gold', 'GOLD MEMBER', 'ゴールド会員の特典']
+  };
+  document.querySelectorAll('.rm-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = data[b.dataset.rank];
+      rm.className = 'richmenu ' + d[0];
+      label.textContent = d[1];
+      benefit.textContent = d[2];
+      document.querySelectorAll('.rm-tabs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+})();
+
+// 案内文のコピー
+(function () {
+  var btn = document.getElementById('copy');
+  var text = document.getElementById('invite-text');
+  btn.addEventListener('click', function () {
+    function selectText() {
+      var r = document.createRange(); r.selectNodeContents(text);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = '選択しました。コピーしてください';
+    }
+    try {
+      navigator.clipboard.writeText(text.textContent).then(function () {
+        btn.textContent = 'コピーしました';
+        setTimeout(function () { btn.textContent = '案内文をコピー'; }, 2000);
+      }, selectText);
+    } catch (e) { selectText(); }
+  });
+})();
+</script>
+</body>
+</html>
